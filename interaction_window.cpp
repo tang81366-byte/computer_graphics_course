@@ -1,3 +1,4 @@
+#include <iostream>
 #include <GLUT/glut.h>
 
 #include <algorithm>
@@ -382,6 +383,32 @@ void keyboard(unsigned char key, int, int) {
 
 // 沿用 main.cpp 已经调用的入口函数。
 int runDemo(int argc, char** argv) {
+    // 先在终端选择算法，选好后再创建窗口。
+    std::cout << "请选择要运行的算法：\n"
+              << "  1. Bresenham 直线生成算法\n"
+              << "  3. 多边形扫描线填充算法\n"
+              << "  0. 退出程序\n";
+
+    std::string choice;
+    while (true) {
+        std::cout << "请输入编号并按回车： " << std::flush;
+
+        if (!std::getline(std::cin, choice) || choice == "0") {
+            return 0;
+        }
+
+        if (choice == "1") {
+            mode = Mode::Line;
+            break;
+        }
+        if (choice == "3") {
+            mode = Mode::Polygon;
+            break;
+        }
+
+        std::cout << "请输入 1、3 或 0。\n";
+    }
+
     glutInit(&argc, argv);
     glutInitDisplayMode(GLUT_DOUBLE | GLUT_RGB);
     glutInitWindowSize(windowWidth, windowHeight);
@@ -396,8 +423,10 @@ int runDemo(int argc, char** argv) {
     glutMotionFunc(motion);
     glutKeyboardFunc(keyboard);
 
+    // 准备两个示例，方便进入窗口后用 1、3 随时切换。
     updateLine();
     loadPolygon(true);
+
     glutMainLoop();
     return 0;
 }
